@@ -4,8 +4,8 @@ const req='replace:content:b7:request:interaction:';
 function Keyboard(){
  this.init=this.ready=this.handleData=this.handleEvent=function(){};
  this.handleRequest=async function(id,data,cb){
- const result={flag:'b7',type:'pages',items:[]};
- function add(label,layout,action){result.items.push({type:'button',label,layout,action})}
+ const items=[];const result={flag:'b7',type:'pages',refocus:2,pages:[{items:items}]};
+ function add(label,layout,action){items.push({type:'button',label,layout,action})}
  function step(s){return req+s+'@'+base+'keys.html'}
  try{
  let key=sessionStorage.getItem(keyName)||'';
@@ -13,7 +13,7 @@ function Keyboard(){
  if(id==='del')key=key.slice(0,-1);
  if(id.length===1&&abc.includes(id)&&key.length<26)key+=id;
  sessionStorage.setItem(keyName,key);
- result.headline='B7   /   Klucz   '+key.length+' z 26   •   ostatni znak  '+(key.slice(-1)||'–');
+ result.headline='B7.1   /   Klucz   '+key.length+' z 26   •   ostatni znak  '+(key.slice(-1)||'–');
  for(let i=0;i<32;i++)add(abc[i],(2+i%8)+','+Math.floor(i/8)+',1,1',step(abc[i]));
  add('Cofnij','2,4,2,1',step('del'));add('Wyczyść','4,4,2,1',step('reset'));
  if(key.length===26){
