@@ -1,0 +1,31 @@
+{
+  "type": "list",
+  "headline": "Philips B5   /   Full HD   /   12 s",
+  "template": {
+    "type": "control",
+    "layout": "0,0,10,1",
+    "icon": "msx-white:play-arrow"
+  },
+  "items": [
+    {
+      "label": "1   ·   MP4   /   AAC",
+      "action": "video:https://321bk123.github.io/wzor.mp4"
+    },
+    {
+      "label": "2   ·   HLS   /   AAC",
+      "action": "video:https://321bk123.github.io/aac.m3u8"
+    },
+    {
+      "label": "3   ·   HLS   /   AC3",
+      "action": "video:https://321bk123.github.io/ac3.m3u8"
+    },
+    {
+      "label": "4   ·   Wtyczka HLS   /   AAC",
+      "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/aac.m3u8"
+    },
+    {
+      "label": "5   ·   Wtyczka HLS   /   AC3",
+      "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/ac3.m3u8"
+    }
+  ]
+}
