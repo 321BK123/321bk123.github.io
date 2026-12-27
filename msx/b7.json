@@ -1,0 +1,35 @@
+{
+  "type": "list",
+  "headline": "Philips B7   /   HLS",
+  "template": {
+    "type": "control",
+    "layout": "0,0,10,1",
+    "icon": "msx-white:play-arrow"
+  },
+  "items": [
+    {
+      "label": "1   ·   B6 test 6   /   oryginalna wtyczka",
+      "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/plain.m3u8"
+    },
+    {
+      "label": "2   ·   B7   /   ta sama próbka",
+      "action": "video:plugin:https://321bk123.github.io/b7/player.html?mode=test"
+    },
+    {
+      "label": "3   ·   B7   /   kontrola z IDR",
+      "action": "video:plugin:https://321bk123.github.io/b7/player.html?mode=idr"
+    },
+    {
+      "label": "4   ·   Kanał prywatny   /   klucz",
+      "action": "content:request:interaction:init@https://321bk123.github.io/b7/keys.html"
+    },
+    {
+      "label": "5   ·   B7   /   otwórz stronę",
+      "action": "link:https://321bk123.github.io/b7/player.html"
+    },
+    {
+      "label": "6   ·   Wszystkie testy B6",
+      "action": "content:https://321bk123.github.io/msx/b6.json"
+    }
+  ]
+}
