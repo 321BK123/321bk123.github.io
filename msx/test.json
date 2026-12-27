@@ -1,6 +1,6 @@
 {
   "type": "list",
-  "headline": "Philips B5   /   Full HD   /   12 s",
+  "headline": "Philips B6   /   1080p + AC3   /   10 s",
   "template": {
     "type": "control",
     "layout": "0,0,10,1",
@@ -8,24 +8,28 @@
   },
   "items": [
     {
-      "label": "1   ·   MP4   /   AAC",
-      "action": "video:https://321bk123.github.io/wzor.mp4"
+      "label": "1   ·   MSX   /   IDR",
+      "action": "video:https://321bk123.github.io/closed.m3u8"
     },
     {
-      "label": "2   ·   HLS   /   AAC",
-      "action": "video:https://321bk123.github.io/aac.m3u8"
+      "label": "2   ·   MSX   /   Bez IDR + SEI",
+      "action": "video:https://321bk123.github.io/open.m3u8"
     },
     {
-      "label": "3   ·   HLS   /   AC3",
-      "action": "video:https://321bk123.github.io/ac3.m3u8"
+      "label": "3   ·   MSX   /   Bez IDR i SEI",
+      "action": "video:https://321bk123.github.io/plain.m3u8"
     },
     {
-      "label": "4   ·   Wtyczka HLS   /   AAC",
-      "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/aac.m3u8"
+      "label": "4   ·   Wtyczka   /   IDR",
+      "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/closed.m3u8"
     },
     {
-      "label": "5   ·   Wtyczka HLS   /   AC3",
-      "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/ac3.m3u8"
+      "label": "5   ·   Wtyczka   /   Bez IDR + SEI",
+      "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/open.m3u8"
+    },
+    {
+      "label": "6   ·   Wtyczka   /   Bez IDR i SEI",
+      "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/plain.m3u8"
     }
   ]
 }
