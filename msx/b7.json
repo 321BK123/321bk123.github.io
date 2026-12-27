@@ -8,6 +8,10 @@
   },
   "items": [
     {
+      "label": "B7.8 • Test przesunięcia obrazu",
+      "action": "content:request:interaction:init@https://321bk123.github.io/b7/keys78.html"
+    },
+    {
       "label": "1   ·   B6 test 6   /   oryginalna wtyczka",
       "action": "video:plugin:https://msx.benzac.de/plugins/hls.html?url=https://321bk123.github.io/plain.m3u8"
     },

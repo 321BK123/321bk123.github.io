@@ -1,0 +1,13 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Philips B7.8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:white;background:#091627;font:2vw Arial,sans-serif}video{position:fixed;inset:0;top:0;left:0;width:100%;height:100%;background:#000}
+#stat{position:fixed;bottom:4%;left:4%;max-width:92%;background:#071320eb;color:#83ebdb;padding:.6em;white-space:pre-wrap;line-height:1.45}
+main{position:relative;margin:3vw auto;width:85%;background:#0b1c2a;padding:1vw 3vw}button,input{font:inherit;padding:.45em;margin:.2em;color:white;background:#243957;border:2px solid #37536a;border-radius:.3em}input{width:93%}button:focus,button:hover,input:focus{border-color:#f8db67;background:#167167}#keys button{width:11%}h1{font-size:2.4vw;color:#80ead6}#exit{position:fixed;top:1%;right:2%;opacity:.6}
+</style>
+<video id="v" playsinline></video>
+<main id="box" hidden><h1>B7 • Kanał prywatny</h1>
+<input id="direct" type="password" autocomplete="off" placeholder="Wklej adres HTTPS kanału lub użyj klucza poniżej">
+<div id="keys"></div><p id="count"></p>
+<button id="del">Cofnij</button><button id="clear">Wyczyść</button><button id="start">Odtwórz</button><button id="test">Próbka B6</button></main>
+<button hidden id="exit">Stop</button><div id="stat"></div>
+<script src="forge-1.5.0.min.js"></script><script src="core74.js"></script><script src="hls.min.js"></script><script src="player78.js"></script></html>
