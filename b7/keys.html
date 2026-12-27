@@ -13,7 +13,7 @@ function Keyboard(){
  if(id==='del')key=key.slice(0,-1);
  if(id.length===1&&abc.includes(id)&&key.length<26)key+=id;
  sessionStorage.setItem(keyName,key);
- result.headline='B7.6   /   Klucz   '+key.length+' z 26   •   ostatni znak  '+(key.slice(-1)||'–');
+ result.headline='B7.7   /   Klucz   '+key.length+' z 26   •   ostatni znak  '+(key.slice(-1)||'–');
  for(let i=0;i<32;i++)add(abc[i],(2+i%8)+','+Math.floor(i/8)+',1,1',step(abc[i]));
  add('Cofnij','2,4,2,1',step('del'));add('Wyczyść','4,4,2,1',step('reset'));
 
@@ -27,14 +27,16 @@ function Keyboard(){
  try{
  await decode(key);
  items.length=0;
- result.headline='B7.6 • Wybierz korektę dźwięku';
+ result.headline='B7.7 • Stabilny obraz';
  const play='video:plugin:'+base;
- for(const [i,t] of [160,320,0,-160].entries()){
+ const target='live77.html?mode=live';
+ for(const [i,t] of [0,160,320,-160,480].entries()){
   const label=t===0?'Bez korekty':('Dźwięk '+Math.abs(t)+' ms '+(t>0?'wcześniej':'później'));
-  add(label,'1,'+i+',6,1',play+'live76.html?mode=live&sync='+t)
+  add(label,'1,'+i+',6,1',play+target+'&sync='+t)
  }
  add('Powrót do B7.5','7,0,4,1',play+'live74.html?mode=live');
- add('Wyczyść klucz','7,3,4,1',step('reset'));
+ add('Diagnostyka 160 ms','7,1,4,1',play+target+'&sync=160&stats=1');
+ add('Wyczyść klucz','7,4,4,1',step('reset'));
  items[0].focus=true
  }catch(e){result.headline=e.message}
  }
