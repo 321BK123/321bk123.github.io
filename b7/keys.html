@@ -1,10 +1,10 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><script src="https://msx.benzac.de/js/tvx-plugin.min.js"></script><script src="forge-1.5.0.min.js"></script><script src="core72.js"></script><script>
+<!DOCTYPE html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><script src="https://msx.benzac.de/js/tvx-plugin.min.js"></script><script src="forge-1.5.0.min.js"></script><script src="core74.js"></script><script>
 const base='https://321bk123.github.io/b7/';
 const req='replace:content:b7:request:interaction:';
 function Keyboard(){
  this.init=this.ready=this.handleData=this.handleEvent=function(){};
  this.handleRequest=async function(id,data,cb){
- const items=[];const result={flag:'b7',type:'pages',refocus:2,pages:[{items:items}]};
+ const items=[],result={flag:'b7',type:'pages',refocus:2,pages:[{items}]};
  function add(label,layout,action){items.push({type:'button',label,layout,action})}
  function step(s){return req+s+'@'+base+'keys.html'}
  try{
@@ -13,11 +13,18 @@ function Keyboard(){
  if(id==='del')key=key.slice(0,-1);
  if(id.length===1&&abc.includes(id)&&key.length<26)key+=id;
  sessionStorage.setItem(keyName,key);
- result.headline='B7.2   /   Klucz   '+key.length+' z 26  ';
+ if(sessionStorage.getItem(keyName)!==key)throw Error();
+ result.headline='B7.4 • Klucz '+key.length+'/26'+(key.length?' • ostatni znak '+key.slice(-1):'');
  for(let i=0;i<32;i++)add(abc[i],(2+i%8)+','+Math.floor(i/8)+',1,1',step(abc[i]));
  add('Cofnij','2,4,2,1',step('del'));add('Wyczyść','4,4,2,1',step('reset'));
- if(key.length===26){
- try{await decode(key);result.headline='B7.2   /   Gotowe • wybierz Odtwórz';add('Odtwórz','6,4,4,1','video:plugin:'+base+'live72.html?mode=live')}
+ if(key.length)add('Pokaż grupę','6,4,2,1',step('show'));
+ if(id==='show'&&key.length){
+  const n=Math.floor((key.length-1)/4);
+  result.headline='Grupa '+(n+1)+' z 7 • '+key.slice(n*4)+' • Ukryj przed zdjęciem';
+  add('Ukryj','8,4,2,1',step('hide'))
+ }else if(key.length===26){
+ add('Ponów','8,4,2,1',step('retry'));
+ try{await decode(key);items.pop();items.pop();result.headline='B7.4   /   Gotowe • wybierz Odtwórz';add('Odtwórz','6,4,4,1','video:plugin:'+base+'live74.html?mode=live')}
  catch(e){result.headline=e.message}
  }
  }catch(e){result.headline='Brak pamięci sesji. Użyj strony B7.';add('Wróć','2,1,6,1','back')}
