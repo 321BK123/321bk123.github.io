@@ -8,6 +8,10 @@
   },
   "items": [
     {
+      "label": "B7.9 • Analiza klatek źródła",
+      "action": "content:request:interaction:init@https://321bk123.github.io/b7/keys79.html"
+    },
+    {
       "label": "B7.8 • Test przesunięcia obrazu",
       "action": "content:request:interaction:init@https://321bk123.github.io/b7/keys78.html"
     },
