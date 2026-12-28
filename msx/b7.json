@@ -8,6 +8,10 @@
   },
   "items": [
     {
+      "label": "B7.10 • Pary pól H.264",
+      "action": "content:request:interaction:init@https://321bk123.github.io/b7/keys710.html"
+    },
+    {
       "label": "B7.9 • Analiza klatek źródła",
       "action": "content:request:interaction:init@https://321bk123.github.io/b7/keys79.html"
     },
